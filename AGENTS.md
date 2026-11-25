@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Shared LTK UI lives in src/components/ltk (ornaments, Page, BottomNav); the bottom nav is mounted in __root and hidden on /login and /admin — one place for app chrome.
