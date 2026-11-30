@@ -16,6 +16,7 @@ import { Route as FinanceiroRouteImport } from './routes/financeiro'
 import { Route as FloresRouteImport } from './routes/flores'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as ApiPublicCalcomWebhookRouteImport } from './routes/api/public/calcom/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const PerfilRoute = PerfilRouteImport.update({
   path: '/perfil',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCalcomWebhookRoute = ApiPublicCalcomWebhookRouteImport.update({
+  id: '/api/public/calcom/webhook',
+  path: '/api/public/calcom/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/flores': typeof FloresRoute
   '/login': typeof LoginRoute
   '/perfil': typeof PerfilRoute
+  '/api/public/calcom/webhook': typeof ApiPublicCalcomWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/flores': typeof FloresRoute
   '/login': typeof LoginRoute
   '/perfil': typeof PerfilRoute
+  '/api/public/calcom/webhook': typeof ApiPublicCalcomWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/flores': typeof FloresRoute
   '/login': typeof LoginRoute
   '/perfil': typeof PerfilRoute
+  '/api/public/calcom/webhook': typeof ApiPublicCalcomWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/flores'
     | '/login'
     | '/perfil'
+    | '/api/public/calcom/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/flores'
     | '/login'
     | '/perfil'
+    | '/api/public/calcom/webhook'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/flores'
     | '/login'
     | '/perfil'
+    | '/api/public/calcom/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   FloresRoute: typeof FloresRoute
   LoginRoute: typeof LoginRoute
   PerfilRoute: typeof PerfilRoute
+  ApiPublicCalcomWebhookRoute: typeof ApiPublicCalcomWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PerfilRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/calcom/webhook': {
+      id: '/api/public/calcom/webhook'
+      path: '/api/public/calcom/webhook'
+      fullPath: '/api/public/calcom/webhook'
+      preLoaderRoute: typeof ApiPublicCalcomWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   FloresRoute: FloresRoute,
   LoginRoute: LoginRoute,
   PerfilRoute: PerfilRoute,
+  ApiPublicCalcomWebhookRoute: ApiPublicCalcomWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
