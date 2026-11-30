@@ -566,7 +566,22 @@ export type Database = {
     }
     Functions: {
       generate_referral_code: { Args: never; Returns: string }
+      get_public_studio_settings: {
+        Args: never
+        Returns: {
+          deposit_deadline_hours: number
+          deposit_percent: number
+          reward_rules_text: string
+        }[]
+      }
       is_admin: { Args: never; Returns: boolean }
+      post_like_counts: {
+        Args: never
+        Returns: {
+          likes: number
+          post_id: string
+        }[]
+      }
       set_referrer: { Args: { _code: string }; Returns: undefined }
     }
     Enums: {
