@@ -46,6 +46,16 @@ export const Route = createFileRoute("/agendar")({
     return { range };
   },
   component: Agendar,
+  errorComponent: () => (
+    <Page title="Agendar">
+      <p className="text-sm text-muted-foreground">Não foi possível abrir a agenda agora. Atualize a página para tentar de novo.</p>
+    </Page>
+  ),
+  notFoundComponent: () => (
+    <Page title="Agendar">
+      <p className="text-sm text-muted-foreground">Página não encontrada.</p>
+    </Page>
+  ),
 });
 
 const dayFormatter = new Intl.DateTimeFormat("pt-BR", { weekday: "short", timeZone: "UTC" });

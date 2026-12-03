@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Shared LTK UI lives in src/components/ltk (ornaments, Page, BottomNav); the bottom nav is mounted in __root and hidden on /login and /admin — one place for app chrome.
+- Cal.com: the app books event type 8119792 (ltk-studio-tattoo) via server functions in src/lib/calcom.functions.ts through the connector gateway; slots come with -03:00 offsets, so parse datetimes with offset. Why: one source of truth for availability.
+- Cal.com webhook lives at /api/public/calcom/webhook, verified by HMAC (CALCOM_WEBHOOK_SECRET, x-cal-signature-256) and deduped in webhook_events; it links bookings to profiles by attendee e-mail. Why: public endpoint must verify its caller.
